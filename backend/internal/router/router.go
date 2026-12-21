@@ -26,7 +26,9 @@ func (a *Adapter) Mount(app *fiber.App) {
 	// หน้าร้าน (public)
 	api.Get("/categories", h.ListCategories)
 	api.Get("/products", h.ListProducts)
+	// featured ต้องมาก่อน :product_slug ไม่อย่างนั้น Fiber จะจับคำว่า featured เป็น slug
 	api.Get("/products/featured", h.ListFeaturedProducts)
+	api.Get("/products/:product_slug", h.GetProduct)
 
 	admin := api.Group("/admin", RequireAuth(tokens), RequireRole("admin"))
 	admin.Get("/orders", h.ListAllOrders)

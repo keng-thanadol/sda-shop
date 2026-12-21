@@ -28,6 +28,7 @@ type AuthPort interface {
 type ProductPort interface {
 	ListProducts(ctx context.Context, f domain.ProductFilter) ([]domain.Product, int, error)
 	ListFeaturedProducts(ctx context.Context) ([]domain.Product, error)
+	GetProductBySlug(ctx context.Context, slug string) (domain.Product, error)
 }
 
 // OrderPort อ่านคำสั่งซื้อ

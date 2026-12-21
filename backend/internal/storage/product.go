@@ -2,6 +2,7 @@ package storage
 
 import (
 	"context"
+	"errors"
 
 	"github.com/jackc/pgx/v5"
 
@@ -77,4 +78,17 @@ func (a *Adapter) ListFeaturedProducts(ctx context.Context) ([]domain.Product, e
 		return nil, err
 	}
 	return collectProducts(rows)
+}
+
+// FindProductBySlug หาสินค้าจาก slug ไม่พบคืน domain.ErrNotFound
+func (a *Adapter) FindProductBySlug(ctx context.Context, slug string) (domain.Product, error) {
+	return a.findProduct(ctx, `WHERE p.slug = $1`, slug)
+}
+
+func (a *Adapter) findProduct(ctx context.Context, where string, arg any) (domain.Product, error) {
+	p, err := scanProduct(a.ports.DB.QueryRow(ctx, productSelect+` `+where, arg))
+	if errors.Is(err, pgx.ErrNoRows) {
+		return domain.Product{}, domain.ErrNotFound
+	}
+	return p, err
 }
