@@ -25,6 +25,7 @@ func (a *Adapter) Mount(app *fiber.App) {
 
 	// หน้าร้าน (public)
 	api.Get("/categories", h.ListCategories)
+	api.Get("/products", h.ListProducts)
 
 	admin := api.Group("/admin", RequireAuth(tokens), RequireRole("admin"))
 	admin.Get("/orders", h.ListAllOrders)

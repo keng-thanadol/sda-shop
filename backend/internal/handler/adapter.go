@@ -24,6 +24,11 @@ type AuthPort interface {
 	Me(ctx context.Context, userID int64) (domain.User, error)
 }
 
+// ProductPort อ่านและเพิ่มสินค้า (เพิ่มในคลิป 5.2–5.3 และ 5.8)
+type ProductPort interface {
+	ListProducts(ctx context.Context, f domain.ProductFilter) ([]domain.Product, int, error)
+}
+
 // OrderPort อ่านคำสั่งซื้อ
 type OrderPort interface {
 	ListAllOrders(ctx context.Context) ([]domain.AdminOrder, error)
@@ -39,6 +44,7 @@ type ServicePort interface {
 	HealthPort
 	AuthPort
 	CategoryPort
+	ProductPort
 	OrderPort
 }
 
