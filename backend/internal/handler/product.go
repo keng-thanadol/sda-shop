@@ -56,3 +56,12 @@ func queryInt(c *fiber.Ctx, name string, def int) (int, error) {
 	}
 	return strconv.Atoi(raw)
 }
+
+// ListFeaturedProducts GET /api/products/featured → 200 {"data": [...]}
+func (a *Adapter) ListFeaturedProducts(c *fiber.Ctx) error {
+	products, err := a.ports.ServiceLayer.ListFeaturedProducts(c.UserContext())
+	if err != nil {
+		return internalError(c, err)
+	}
+	return c.JSON(fiber.Map{"data": products})
+}

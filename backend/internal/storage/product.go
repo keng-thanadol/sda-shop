@@ -69,3 +69,12 @@ func collectProducts(rows pgx.Rows) ([]domain.Product, error) {
 	}
 	return products, rows.Err()
 }
+
+// ListFeaturedProducts อ่านเฉพาะสินค้าแนะนำ (is_featured = true) สำหรับหน้าแรก
+func (a *Adapter) ListFeaturedProducts(ctx context.Context) ([]domain.Product, error) {
+	rows, err := a.ports.DB.Query(ctx, productSelect+` WHERE p.is_featured ORDER BY p.id`)
+	if err != nil {
+		return nil, err
+	}
+	return collectProducts(rows)
+}
