@@ -25,6 +25,11 @@ type UserPort interface {
 	FindUserByID(ctx context.Context, id int64) (domain.User, error)
 }
 
+// CategoryPort อ่านหมวดหมู่ (เพิ่มในคลิป 5.2)
+type CategoryPort interface {
+	ListCategories(ctx context.Context) ([]domain.Category, error)
+}
+
 // OrderPort อ่านคำสั่งซื้อ
 type OrderPort interface {
 	ListAllOrders(ctx context.Context) ([]domain.AdminOrder, error)
@@ -39,6 +44,7 @@ type TokenPort interface {
 type StoragePort interface {
 	SettingPort
 	UserPort
+	CategoryPort
 	OrderPort
 }
 

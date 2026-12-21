@@ -29,10 +29,16 @@ type OrderPort interface {
 	ListAllOrders(ctx context.Context) ([]domain.AdminOrder, error)
 }
 
+// CategoryPort อ่านหมวดหมู่ (เพิ่มในคลิป 5.2)
+type CategoryPort interface {
+	ListCategories(ctx context.Context) ([]domain.Category, error)
+}
+
 // ServicePort รวมสามเรื่องที่ service ทำให้ได้ไว้ในร่องเดียว
 type ServicePort interface {
 	HealthPort
 	AuthPort
+	CategoryPort
 	OrderPort
 }
 
