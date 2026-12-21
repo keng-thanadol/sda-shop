@@ -30,6 +30,10 @@ func (a *Adapter) Mount(app *fiber.App) {
 	api.Get("/products/featured", h.ListFeaturedProducts)
 	api.Get("/products/:product_slug", h.GetProduct)
 
+	// ตะกร้าและคำสั่งซื้อ (private: ต้อง login)
+	cart := api.Group("/cart", RequireAuth(tokens))
+	cart.Get("/", h.GetCart)
+
 	admin := api.Group("/admin", RequireAuth(tokens), RequireRole("admin"))
 	admin.Get("/orders", h.ListAllOrders)
 

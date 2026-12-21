@@ -37,6 +37,11 @@ type ProductPort interface {
 	FindProductBySlug(ctx context.Context, slug string) (domain.Product, error)
 }
 
+// CartPort อ่านและแก้ตะกร้า (เพิ่มในคลิป 5.4–5.5)
+type CartPort interface {
+	ListCartItems(ctx context.Context, userID int64) ([]domain.CartItem, error)
+}
+
 // OrderPort อ่านคำสั่งซื้อ
 type OrderPort interface {
 	ListAllOrders(ctx context.Context) ([]domain.AdminOrder, error)
@@ -53,6 +58,7 @@ type StoragePort interface {
 	UserPort
 	CategoryPort
 	ProductPort
+	CartPort
 	OrderPort
 }
 

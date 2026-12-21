@@ -41,12 +41,18 @@ type CategoryPort interface {
 	ListCategories(ctx context.Context) ([]domain.Category, error)
 }
 
+// CartPort อ่านและแก้ตะกร้าของคนที่ login อยู่ (เพิ่มในคลิป 5.4–5.5)
+type CartPort interface {
+	GetCart(ctx context.Context, userID int64) (domain.Cart, error)
+}
+
 // ServicePort รวมสามเรื่องที่ service ทำให้ได้ไว้ในร่องเดียว
 type ServicePort interface {
 	HealthPort
 	AuthPort
 	CategoryPort
 	ProductPort
+	CartPort
 	OrderPort
 }
 
